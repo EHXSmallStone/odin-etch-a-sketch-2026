@@ -1,7 +1,12 @@
 const grid = document.querySelector('#grid');
 const gridSize = grid.clientHeight;
+
 const brushMode = document.querySelector('#brush-mode');
 let brushActualMode = brushMode.elements['brush-mode'].value;
+
+const colorPicker = document.querySelector('#color-picker');
+let selectedColor = colorPicker.value;
+
 createGrid(16);
 
 function createGrid(squaresPerSide) {
@@ -17,14 +22,20 @@ const totalNumberOfSquares = squaresPerSide ** 2;
 };
 
 brushMode.addEventListener('change', (e) => {
-    brushActualMode = e.target.value;
+    if (e.target.type === 'radio') brushActualMode = e.target.value;
+});
+
+colorPicker.addEventListener('change', (e) => {
+    selectedColor = e.target.value;
+    brushActualMode = 'solid';
+    brushMode.elements['brush-mode'][0].checked = true;
 });
 
 grid.addEventListener('mouseover', (e) => {
     if (e.target === grid) return;
     switch (brushActualMode) {
         case 'solid':
-            e.target.style.backgroundColor = 'hsl(0, 0%, 0%)';
+            e.target.style.backgroundColor = selectedColor;
             break;
         case 'rainbow':
             e.target.style.backgroundColor = rainbowEffect();
