@@ -26,6 +26,16 @@ densityBtn.addEventListener('click', () => {
 
 function changeDensity() {
     let squaresPerSide = prompt('Enter the number of squares per side', '16');
+    if (squaresPerSide === null) {
+        alert('ERROR: No value has been entered');
+        return;
+    } else if (Number.isNaN(+squaresPerSide) || squaresPerSide === '') {
+        alert('ERROR: The entered value is not a number.');
+        return;
+    } else if (squaresPerSide > 100) {
+        alert('The entered value exceeds the limit (up to 100 squares per side)');
+        return;
+    }
     const squares = document.querySelectorAll('.square');
     squares.forEach(square => square.remove());
     createGrid(squaresPerSide);
