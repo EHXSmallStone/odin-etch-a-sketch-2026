@@ -11,6 +11,7 @@ const totalNumberOfSquares = squaresPerSide ** 2;
         const square = document.createElement('div');
         square.classList.add('square');
         square.style.height = squareSize;
+        square.style.backgroundColor = 'hsl(0, 0%, 100%)';
         grid.appendChild(square);
     };
 };
@@ -26,7 +27,7 @@ grid.addEventListener('mouseover', (e) => {
             e.target.style.backgroundColor = 'hsl(0, 0%, 0%)';
             break;
         case 'rainbow':
-            e.target.style.backgroundColor = randomColor();
+            e.target.style.backgroundColor = rainbowEffect();
             break;
         case 'darkening':
             e.target.style.backgroundColor = darkeningEffect(e);
@@ -34,10 +35,22 @@ grid.addEventListener('mouseover', (e) => {
     }
 });
 
-function randomColor() {
+function rainbowEffect() {
     let randomHue = Math.floor(Math.random() * 359) + 1;
     return `hsl(${randomHue}, 100%, 50%)`;
 };
+
+function darkeningEffect(e) {
+    let color = e.target.style.backgroundColor;
+    let arr = color.slice(4, -1).split(', ');
+    arr.forEach((value, index) => {
+        if (value != 0) {
+            arr[index] = value - 26;
+            if (arr[index] < 0) arr[index] = 0;
+        }
+    })
+    return `rgb(${arr[0]}, ${arr[1]}, ${arr[2]})`;
+}
 
 const densityBtn = document.querySelector('#density');
 densityBtn.addEventListener('click', () => {
