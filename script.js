@@ -1,6 +1,9 @@
 const grid = document.querySelector('#grid');
-grid.addEventListener('mouseover', hoverEffect);
-let gridSize = 750;
+const gridSize = grid.clientHeight;
+const brushMode = document.querySelector('#brush-mode');
+const brushActualMode = brushMode.elements['brush-mode'].value;
+createGrid(16);
+setBrushMode(brushActualMode);
 
 function createGrid(squaresPerSide) {
 const squareSize = gridSize / squaresPerSide + "px";
@@ -13,13 +16,22 @@ const totalNumberOfSquares = squaresPerSide ** 2;
     };
 };
 
-createGrid(16);
+function setBrushMode(mode) {
+    switch (mode) {
+        case 'solid':
+            grid.addEventListener('mouseover', solidMode);
+            break;
+        default:
+            grid.addEventListener('mouseover', solidMode);
+    }
+};
 
-function hoverEffect(event) {
-    if (event.target === grid) {
+function solidMode(e) {
+    if (e.target === grid) {
         return;
+    } else {
+        e.target.style.backgroundColor = 'hsl(0, 0%, 0%)';
     };
-    event.target.style.backgroundColor = 'black';
 };
 
 const densityBtn = document.querySelector('#density');
