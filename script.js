@@ -23,19 +23,20 @@ grid.addEventListener('mouseover', (e) => {
     if (e.target === grid) return;
     switch (brushActualMode) {
         case 'solid':
-            solidMode(e);
+            e.target.style.backgroundColor = 'hsl(0, 0%, 0%)';
             break;
         case 'rainbow':
-            rainbowMode(e);
+            e.target.style.backgroundColor = randomColor();
             break;
         case 'darkening':
-            darkeningMode(e);
+            e.target.style.backgroundColor = darkeningEffect(e);
             break;
     }
 });
 
-function solidMode(e) {
-    e.target.style.backgroundColor = 'hsl(0, 0%, 0%)';
+function randomColor() {
+    let randomHue = Math.floor(Math.random() * 359) + 1;
+    return `hsl(${randomHue}, 100%, 50%)`;
 };
 
 const densityBtn = document.querySelector('#density');
