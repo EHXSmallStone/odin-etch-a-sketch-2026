@@ -8,6 +8,5 @@ for (let i = 1; i <= 256; i++) {
 }
 
 function hoverEffect(event) {
-    console.log(event);
     event.target.style.backgroundColor = 'black';
 };
