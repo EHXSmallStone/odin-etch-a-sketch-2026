@@ -11,6 +11,19 @@
     <div id="container">
         <div id="menu-container">
             <h1>Menu Placeholder</h1>
+            <form id="brush-mode">
+                <fieldset>
+                    <legend>Brush mode</legend>
+                    <input type="radio" id="solid-mode" name="brush-mode" value="solid"/>
+                    <label for="solid-mode">Solid</label>
+                    <br/>
+                    <input type="radio" id="rainbow-mode" name="brush-mode" value="rainbow"/>
+                    <label for="rainbow-mode">Rainbow</label>
+                    <br/>
+                    <input type="radio" id="darkening-mode" name="brush-mode" value="darkening">
+                    <label for="darkening-mode">Darkening Effect</label>
+                </fieldset>
+            </form>
             <button id="density">Change density of squares (number of squares per side)</button>
         </div>
         <div id="grid-container">
