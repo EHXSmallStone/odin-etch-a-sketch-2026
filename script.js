@@ -1,9 +1,8 @@
 const grid = document.querySelector('#grid');
 const gridSize = grid.clientHeight;
 const brushMode = document.querySelector('#brush-mode');
-const brushActualMode = brushMode.elements['brush-mode'].value;
+let brushActualMode = brushMode.elements['brush-mode'].value;
 createGrid(16);
-setBrushMode(brushActualMode);
 
 function createGrid(squaresPerSide) {
 const squareSize = gridSize / squaresPerSide + "px";
@@ -16,22 +15,27 @@ const totalNumberOfSquares = squaresPerSide ** 2;
     };
 };
 
-function setBrushMode(mode) {
-    switch (mode) {
+brushMode.addEventListener('change', (e) => {
+    brushActualMode = e.target.value;
+});
+
+grid.addEventListener('mouseover', (e) => {
+    if (e.target === grid) return;
+    switch (brushActualMode) {
         case 'solid':
-            grid.addEventListener('mouseover', solidMode);
+            solidMode(e);
             break;
-        default:
-            grid.addEventListener('mouseover', solidMode);
+        case 'rainbow':
+            rainbowMode(e);
+            break;
+        case 'darkening':
+            darkeningMode(e);
+            break;
     }
-};
+});
 
 function solidMode(e) {
-    if (e.target === grid) {
-        return;
-    } else {
-        e.target.style.backgroundColor = 'hsl(0, 0%, 0%)';
-    };
+    e.target.style.backgroundColor = 'hsl(0, 0%, 0%)';
 };
 
 const densityBtn = document.querySelector('#density');
