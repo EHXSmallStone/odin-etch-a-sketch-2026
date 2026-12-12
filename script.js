@@ -1,4 +1,5 @@
 const grid = document.querySelector('#grid');
+grid.addEventListener('mouseover', hoverEffect);
 let gridSize = 750;
 
 function createGrid(squaresPerSide) {
@@ -8,7 +9,6 @@ const totalNumberOfSquares = squaresPerSide ** 2;
         const square = document.createElement('div');
         square.classList.add('square');
         square.style.height = squareSize;
-        square.addEventListener('mouseover', hoverEffect);
         grid.appendChild(square);
     };
 };
@@ -16,6 +16,9 @@ const totalNumberOfSquares = squaresPerSide ** 2;
 createGrid(16);
 
 function hoverEffect(event) {
+    if (event.target === grid) {
+        return;
+    };
     event.target.style.backgroundColor = 'black';
 };
 
