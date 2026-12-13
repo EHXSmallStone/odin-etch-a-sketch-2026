@@ -31,7 +31,13 @@ colorPicker.addEventListener('change', (e) => {
     brushMode.elements['brush-mode'][0].checked = true;
 });
 
-grid.addEventListener('mouseover', (e) => {
+grid.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    paint(e);
+    grid.addEventListener('mouseover', paint);
+});
+
+function paint(e) {
     if (e.target === grid) return;
     switch (brushActualMode) {
         case 'solid':
@@ -43,7 +49,11 @@ grid.addEventListener('mouseover', (e) => {
         case 'darkening':
             e.target.style.backgroundColor = darkeningEffect(e);
             break;
-    }
+    };
+};
+
+grid.addEventListener('mouseup', () => {
+    grid.removeEventListener('mouseover', paint);
 });
 
 function rainbowEffect() {
