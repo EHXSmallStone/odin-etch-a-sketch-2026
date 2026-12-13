@@ -30,6 +30,7 @@ body {
     height: 750px;
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-end; /* temporary fix to eliminate gaps */
 }
 
 .square {
